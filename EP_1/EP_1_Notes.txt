@@ -1,0 +1,206 @@
+📘 React Learning Notes (Without JSX – Using React.createElement)
+🧱 1️⃣ HTML File Understanding
+<div id="root">
+   <h2>Hi There!</h2>
+</div>
+
+🔹 Important Points:
+
+id="root" → This is the container where React will render everything.
+
+Anything inside root will be replaced by React.
+
+React & ReactDOM are loaded using CDN:
+
+react.development.js
+react-dom.development.js
+
+
+Your main logic is inside:
+
+<script src="/EP_1/App.js"></script>
+
+🧠 Core Concept: React Without JSX
+
+We are NOT using JSX.
+
+Instead, we use:
+
+React.createElement()
+
+Syntax:
+React.createElement(type, props, children)
+
+Parameter	Meaning
+type	HTML tag (div, h1, h2)
+props	Attributes (id, class, etc.)
+children	Content inside element
+🚀 Lesson 1 – Basic React Element
+const heading = React.createElement("h1", {}, "Welcome in ReactJS!");
+
+What it does:
+
+Creates:
+
+<h1>Welcome in ReactJS!</h1>
+
+
+Then render it:
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(heading);
+
+🔥 Important:
+
+createRoot() connects React to HTML
+
+render() displays element inside root div
+
+🏗 Lesson 2 – Nested Structure
+
+HTML Structure:
+
+<div id="parent">
+  <div id="child">
+    <h2>Md Shabrez Akhtar</h2>
+  </div>
+</div>
+
+
+React Code:
+
+const parent = React.createElement("div", {id: "parent"}, 
+    React.createElement("div", {id: "child"}, 
+        React.createElement("h2", {}, "Md Shabrez Akhtar")
+    )
+);
+
+🧠 Key Concept:
+
+React.createElement can be nested.
+
+Structure becomes:
+
+div
+ └── div
+      └── h2
+
+🧩 Lesson 3 – Multiple Children
+
+HTML:
+
+<h2>Md Shabrez Akhtar</h2>
+<h2>I am From Bihar</h2>
+
+
+React:
+
+React.createElement("div", {id:"child"}, 
+    [
+        React.createElement("h2", {}, "Md Shabrez Akhtar"),
+        React.createElement("h2", {}, "I am From Bihar")
+    ]
+)
+
+🔥 Important Concept:
+
+If multiple children → pass them in an array.
+
+[ child1, child2 ]
+
+🏢 Lesson 4 – Final Structure (Your Current Code)
+
+HTML Structure:
+
+<div id="parent">
+    <div id="child1">
+        <h2>Md Shabrez Akhtar</h2>
+        <h2>I am From Bihar</h2>
+    </div>
+    <div id="child2">
+        <h2>Btech in CSE</h2>
+        <h2>From AKTU University</h2>
+    </div>
+</div>
+
+💻 Your React Code Explained
+const parent = React.createElement("div", {id:"parent"}, 
+
+
+👉 Creates main parent div
+
+First Child
+React.createElement("div", {id: "child1"}, 
+    [
+        React.createElement("h2", {},"Md Shabrez Akhtar"),
+        React.createElement("h2", {}, "I am From Bihar"),
+    ])
+
+
+👉 child1 div
+👉 Contains 2 h2 elements (array)
+
+Second Child
+React.createElement("div", {id: "child2"}, 
+    [
+        React.createElement("h2", {}, "Btech in CSE"),
+        React.createElement("h2", {}, "From AKTU University"),
+    ])
+
+
+👉 child2 div
+👉 Also contains 2 h2 elements
+
+Full Structure Tree View
+parent
+ ├── child1
+ │     ├── h2
+ │     └── h2
+ │
+ └── child2
+       ├── h2
+       └── h2
+
+🎯 Final Rendering
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(parent);
+
+What Happens:
+
+React selects #root
+
+React replaces old HTML
+
+React renders the parent structure
+
+⚡ Important Concepts You Learned
+
+✅ React works like nested function calls
+✅ Everything is a JavaScript object
+✅ Multiple children → use array
+✅ React replaces existing DOM inside root
+✅ This is how JSX works behind the scenes
+
+🧠 Interview Explanation (Simple)
+
+You can say:
+
+"React.createElement creates a JavaScript object representation of HTML.
+ReactDOM renders that object inside the root element.
+Nested structure is created using nested createElement calls.
+If we want multiple children, we pass them as an array."
+
+🔥 Bonus: What JSX Actually Converts Into
+
+This JSX:
+
+<div>
+   <h2>Hello</h2>
+</div>
+
+
+Becomes:
+
+React.createElement("div", {}, 
+    React.createElement("h2", {}, "Hello")
+)
